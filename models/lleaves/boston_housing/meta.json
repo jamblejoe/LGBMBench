@@ -1,0 +1,25 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/boston_housing/model.txt",
+ "notes": "Boston housing",
+ "data": {
+  "kind": "openml",
+  "data_id": 531,
+  "target": "MEDV"
+ },
+ "objective": "regression",
+ "n_features": 13,
+ "n_classes": 1,
+ "n_trees": 100,
+ "max_leaves": 22,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 181497,
+ "model_sha256": "9640ddcd5bf051a936b39f1862d4991b59f7af2292b95f872ddf55ab9af3f3d7",
+ "rows": {
+  "n": 10000,
+  "distinct": 506,
+  "content_sha256": "66703c44e17779ab9831f11b34be3b8607c346eeaba2bc012131970bfcc002a4"
+ }
+}

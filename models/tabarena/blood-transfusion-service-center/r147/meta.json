@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363621 (binary), LightGBM config r147; one bag member (7/8 train, 1/8 early stopping), best round 11, validation auc 0.81129",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.005162740474,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.9538030692119,
+   "bagging_freq": 1,
+   "cat_l2": 0.8300145361548,
+   "cat_smooth": 0.0015804102768,
+   "extra_trees": false,
+   "feature_fraction": 0.6824956466352,
+   "lambda_l1": 0.5076791910276,
+   "lambda_l2": 1.1288942287622,
+   "max_cat_to_onehot": 35,
+   "min_data_in_leaf": 4,
+   "min_data_per_group": 30,
+   "num_leaves": 19,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46913,
+  "target": "DonatedBloodInMarch2007"
+ },
+ "objective": "binary",
+ "n_features": 4,
+ "n_classes": 1,
+ "n_trees": 11,
+ "max_leaves": 19,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 21238,
+ "model_sha256": "a39dc16fc858d60d3bff168620c5466a4c99496b903311a3753bb2f2b9e35704",
+ "rows": {
+  "n": 10000,
+  "distinct": 748,
+  "content_sha256": "b7166c4bcd6f79c15e2a5a0f98c0acd6cc9de63610ab07a7f589a27b7d166d06"
+ }
+}

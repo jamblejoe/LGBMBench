@@ -1,0 +1,37 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363675 (regression), LightGBM config c1; one bag member (7/8 train, 1/8 early stopping), best round 63, validation rmse 4268.7",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "regression",
+   "metric": "rmse",
+   "learning_rate": 0.05,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46931,
+  "target": "charges"
+ },
+ "objective": "regression",
+ "n_features": 6,
+ "n_classes": 1,
+ "n_trees": 63,
+ "max_leaves": 31,
+ "n_categorical_features": 3,
+ "linear_tree": false,
+ "size_bytes": 174730,
+ "model_sha256": "f4d56814169a95f8ef81fa4f1195c6c2b6e01f3be566fe7e9eabd145648576c9",
+ "rows": {
+  "n": 10000,
+  "distinct": 1338,
+  "content_sha256": "dc5513c75f8ae40c9e71558aac319844ee4d38185d2dbc302f48fb7697e7a1be"
+ }
+}

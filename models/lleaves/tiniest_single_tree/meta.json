@@ -1,0 +1,16 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/tiniest_single_tree/model.txt",
+ "notes": "toy: one tree, 4 leaves",
+ "data": null,
+ "objective": "regression",
+ "n_features": 3,
+ "n_classes": 1,
+ "n_trees": 1,
+ "max_leaves": 4,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 3124,
+ "model_sha256": "5eadda759379271caf953b40ebe049ef751bac535eb4f8e7ca00d87d70d87d12"
+}

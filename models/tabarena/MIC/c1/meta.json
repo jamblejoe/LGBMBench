@@ -1,0 +1,38 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363711 (multiclass), LightGBM config c1; one bag member (7/8 train, 1/8 early stopping), best round 27, validation multi_logloss 0.55381",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "multiclass",
+   "metric": "multi_logloss",
+   "learning_rate": 0.05,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "num_class": 8,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46980,
+  "target": "LET_IS"
+ },
+ "objective": "multiclass",
+ "n_features": 111,
+ "n_classes": 8,
+ "n_trees": 216,
+ "max_leaves": 31,
+ "n_categorical_features": 94,
+ "linear_tree": false,
+ "size_bytes": 725836,
+ "model_sha256": "9036ac65ec07987edb91e0e743c441f29daf45f381ae2e3b1efca087478fb821",
+ "rows": {
+  "n": 10000,
+  "distinct": 1694,
+  "content_sha256": "0e9e55e8f081c7c0333d5921eb7e3897d42fda2770a45af80282f419addbf198"
+ }
+}

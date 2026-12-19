@@ -1,0 +1,16 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/leaf_scan/model.txt",
+ "notes": "toy: one tree",
+ "data": null,
+ "objective": "regression",
+ "n_features": 1,
+ "n_classes": 1,
+ "n_trees": 1,
+ "max_leaves": 16,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 3886,
+ "model_sha256": "89f70b7a16b633a5f71c8d933303a4f34882b0525a26171c7e9a1e108bbf3c16"
+}

@@ -1,0 +1,20 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/NYC_taxi/model.txt",
+ "notes": "NYC yellow taxi fares, January 2016; features: passenger count, pickup weekday/hour/minute, haversine distance",
+ "data": {
+  "kind": "lleaves_benchmark",
+  "file": "yellow_tripdata_2016-01.parquet",
+  "transform": "nyc"
+ },
+ "objective": "regression_l1",
+ "n_features": 5,
+ "n_classes": 1,
+ "n_trees": 100,
+ "max_leaves": 31,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 324193,
+ "model_sha256": "1c5d182579e476fc5649334e987f8e6be4064902e670fe0a5c7ac1464765c91a"
+}

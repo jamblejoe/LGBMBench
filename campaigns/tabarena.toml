@@ -1,0 +1,13 @@
+# 204 TabArena models (51 datasets x 4 configs) on their real data.
+# treelite_gtil (Treelite's reference interpreter) is left out: 4-5x slower than lightgbm at large batches, about half the runtime with 1M-row batches.
+# daal4py rejects categorical splits: it fails (recorded under failures) on the 136 models of the 34 datasets that have them.
+scenarios = ["model:tabarena/*"]
+engines   = ["lightgbm", "lleaves", "tl2cgen", "onnxruntime", "lignum", "lgbmjit", "fastleaves", "nvforest", "daal4py"]
+threads   = [1, "all"]
+batches   = [1, 100, 10_000, 100_000, 1_000_000]  # batches above max_batch_mb (2 GB of input) are skipped
+budget_s  = 0.5
+# 1M rows on one thread takes exactly 10x the 100k time for every engine (and ~5 min per model): not measured.
+skip_cells = [[1, 1_000_000]]
+# One cold start (compile) per engine and model instead of three: compiling is by far the longest step
+# (lleaves: ~20 s for a mid-size model) and varies by only a few percent between repeats. Warm starts: 3.
+cold_repeats = 1

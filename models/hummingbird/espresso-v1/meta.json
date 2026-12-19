@@ -1,0 +1,16 @@
+{
+ "source": "huggingface",
+ "origin": "https://huggingface.co/feyninc/hummingbird-espresso-v1/tree/1e2d08bee1e0332ad0a34c3648f67488f5496f01",
+ "license": "Apache-2.0",
+ "model_url": "https://huggingface.co/feyninc/hummingbird-espresso-v1/resolve/1e2d08bee1e0332ad0a34c3648f67488f5496f01/model.txt",
+ "optional": true,
+ "data": null,
+ "notes": "binary classifier, keep/discard per HTML block (WebMainBench + Common Crawl); shape not recorded yet (scripts/catalog/import_hummingbird.py records it)",
+ "objective": "binary",
+ "n_features": null,
+ "n_trees": null,
+ "max_leaves": null,
+ "n_categorical_features": null,
+ "size_bytes": 106260084,
+ "model_sha256": "439d48609b44d3c7ea2b322ec76dff731172dff6ceda5e56c9d036d75ed51ccf"
+}

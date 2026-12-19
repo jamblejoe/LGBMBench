@@ -1,0 +1,27 @@
+{
+ "source": "lightgbm-examples",
+ "license": "MIT",
+ "origin": "https://github.com/microsoft/LightGBM/tree/b892602e2ca4cd79dfe5439c7c35fa1b4ab61567/examples/xendcg/train.conf",
+ "trained_with": "lightgbm 4.7.0, params from train.conf + seed=0, deterministic=true",
+ "data": {
+  "kind": "lightgbm_example",
+  "commit": "b892602e2ca4cd79dfe5439c7c35fa1b4ab61567",
+  "file": "examples/xendcg/rank.test",
+  "format": "svmlight",
+  "sha256": "3b1219ce117a0a36d2f76c02de7e7831c1d79af0d40f5195c03178bbe26c824b"
+ },
+ "objective": "rank_xendcg",
+ "n_features": 301,
+ "n_classes": 1,
+ "n_trees": 100,
+ "max_leaves": 27,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 297926,
+ "model_sha256": "731285313cc7ea04f76827dd74af5ee44c26160063ad6d29575f9b3d3848501c",
+ "rows": {
+  "n": 10000,
+  "distinct": 768,
+  "content_sha256": "502c363f93c5d6642e216bff4c4b55110e37fe71c1e351800bb5857558f5cea2"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/mtpl2/model.txt",
+ "notes": "freMTPL2 with one-hot VehBrand, categorical Region and VehGas (lleaves' own encoding)",
+ "data": {
+  "kind": "lleaves_benchmark",
+  "file": "mtpl2.parquet"
+ },
+ "objective": "regression",
+ "n_features": 15,
+ "n_classes": 1,
+ "n_trees": 1000,
+ "max_leaves": 31,
+ "n_categorical_features": 2,
+ "linear_tree": false,
+ "size_bytes": 2767972,
+ "model_sha256": "5fc14bb5a1b221a698bce03477aace78985ad3f9fd265b2cbe1ad1e2b65b71bc"
+}

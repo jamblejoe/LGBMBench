@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363673 (binary), LightGBM config r77; one bag member (7/8 train, 1/8 early stopping), best round 35, validation auc 0.8583",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.0568191324437,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.7838628648169,
+   "bagging_freq": 1,
+   "cat_l2": 0.0256579912141,
+   "cat_smooth": 0.2130259421731,
+   "extra_trees": false,
+   "feature_fraction": 0.9083120032361,
+   "lambda_l1": 0.9313039626532,
+   "lambda_l2": 1.991268691686,
+   "max_cat_to_onehot": 25,
+   "min_data_in_leaf": 1,
+   "min_data_per_group": 20,
+   "num_leaves": 110,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46929,
+  "target": "FinancialDistressNextTwoYears"
+ },
+ "objective": "binary",
+ "n_features": 10,
+ "n_classes": 1,
+ "n_trees": 35,
+ "max_leaves": 110,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 409049,
+ "model_sha256": "ae3697899c3d36ef161ab6d361496ac61c6de0dbfa624b8edad191aee39f999d",
+ "rows": {
+  "n": 10000,
+  "distinct": 9671,
+  "content_sha256": "be9b9f8e16b549eec6e65f4e8a324ac5203b9b4df964980cfad69c5dee9d0007"
+ }
+}

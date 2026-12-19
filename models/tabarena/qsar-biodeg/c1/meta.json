@@ -1,0 +1,37 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363696 (binary), LightGBM config c1; one bag member (7/8 train, 1/8 early stopping), best round 608, validation auc 0.93763",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.05,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46952,
+  "target": "Biodegradable"
+ },
+ "objective": "binary",
+ "n_features": 41,
+ "n_classes": 1,
+ "n_trees": 608,
+ "max_leaves": 31,
+ "n_categorical_features": 5,
+ "linear_tree": false,
+ "size_bytes": 2014522,
+ "model_sha256": "0d5bf79b1d8af290e0c256968762d6eea07460816b157906999371e6b3c903f3",
+ "rows": {
+  "n": 10000,
+  "distinct": 1054,
+  "content_sha256": "774981e2f754bc5c9da973385952b7398177303ab584a94b252a21559c1a1a90"
+ }
+}

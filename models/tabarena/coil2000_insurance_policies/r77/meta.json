@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363624 (binary), LightGBM config r77; one bag member (7/8 train, 1/8 early stopping), best round 12, validation auc 0.77685",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.0568191324437,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.7838628648169,
+   "bagging_freq": 1,
+   "cat_l2": 0.0256579912141,
+   "cat_smooth": 0.2130259421731,
+   "extra_trees": false,
+   "feature_fraction": 0.9083120032361,
+   "lambda_l1": 0.9313039626532,
+   "lambda_l2": 1.991268691686,
+   "max_cat_to_onehot": 25,
+   "min_data_in_leaf": 1,
+   "min_data_per_group": 20,
+   "num_leaves": 110,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46916,
+  "target": "MobileHomePolicy"
+ },
+ "objective": "binary",
+ "n_features": 85,
+ "n_classes": 1,
+ "n_trees": 12,
+ "max_leaves": 110,
+ "n_categorical_features": 5,
+ "linear_tree": false,
+ "size_bytes": 132625,
+ "model_sha256": "0cc9d9a4115ff5cff19fc9449b4f046721f2cf48050088161f405b69d8a03d30",
+ "rows": {
+  "n": 10000,
+  "distinct": 6295,
+  "content_sha256": "c962501a80567c206f199387df1ba8d793677efd976f39457411f67abda4ed78"
+ }
+}

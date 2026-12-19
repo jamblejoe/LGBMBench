@@ -1,0 +1,16 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/mixed_categorical/model.txt",
+ "notes": "toy: one tree, mixed categorical",
+ "data": null,
+ "objective": "regression",
+ "n_features": 5,
+ "n_classes": 1,
+ "n_trees": 1,
+ "max_leaves": 19,
+ "n_categorical_features": 3,
+ "linear_tree": false,
+ "size_bytes": 4342,
+ "model_sha256": "7338ae86dea6230a94e07d8287ebcb373dd260c151e8ba3262382f3c4909a7b4"
+}

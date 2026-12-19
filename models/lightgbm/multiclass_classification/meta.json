@@ -1,0 +1,27 @@
+{
+ "source": "lightgbm-examples",
+ "license": "MIT",
+ "origin": "https://github.com/microsoft/LightGBM/tree/b892602e2ca4cd79dfe5439c7c35fa1b4ab61567/examples/multiclass_classification/train.conf",
+ "trained_with": "lightgbm 4.7.0, params from train.conf + seed=0, deterministic=true",
+ "data": {
+  "kind": "lightgbm_example",
+  "commit": "b892602e2ca4cd79dfe5439c7c35fa1b4ab61567",
+  "file": "examples/multiclass_classification/multiclass.test",
+  "format": "tsv",
+  "sha256": "bf807a208c568046f00e8e4811ceb58d67da18f6effa65300b0b075489e7fc75"
+ },
+ "objective": "multiclass",
+ "n_features": 28,
+ "n_classes": 5,
+ "n_trees": 500,
+ "max_leaves": 31,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 1721884,
+ "model_sha256": "42ed36e8f95b0c5907e7ebf079e86da62561bb1d1114a109fb9b93a284ddd2c7",
+ "rows": {
+  "n": 10000,
+  "distinct": 500,
+  "content_sha256": "82a092a8a10264cff39ab7e73bf5643799a2a69ebb69b1562dca9b66db8db796"
+ }
+}

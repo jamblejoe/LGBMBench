@@ -1,0 +1,565 @@
+{
+ "schema": 3,
+ "campaign": {
+  "budget_s": 0.5,
+  "min_calls": 3,
+  "max_calls": 20000,
+  "setup_repeats": 3,
+  "cold_repeats": 1,
+  "reuse_builds": false,
+  "max_batch_mb": 2000,
+  "skip_cells": [
+   [
+    1,
+    1000000
+   ]
+  ],
+  "setup_timeout_s": 3600,
+  "name": "tabarena-core",
+  "scenarios": [
+   "model:tabarena/heloc/c1",
+   "model:tabarena/bank-marketing/c1",
+   "model:tabarena/Amazon_employee_access/c1",
+   "model:tabarena/customer_satisfaction_in_airline/c1",
+   "model:tabarena/Bioresponse/c1",
+   "model:tabarena/diamonds/c1",
+   "model:tabarena/QSAR-TID-11/c1",
+   "model:tabarena/SDSS17/c1",
+   "model:tabarena/MIC/c1",
+   "model:tabarena/houses/c1",
+   "model:tabarena/houses/r77",
+   "model:tabarena/houses/r147",
+   "model:tabarena/houses/r184",
+   "model:tabarena/physiochemical_protein/c1"
+  ],
+  "engines": [
+   "lightgbm",
+   "tl2cgen",
+   "lleaves",
+   "onnxruntime",
+   "fastleaves"
+  ],
+  "threads": [
+   1,
+   4
+  ],
+  "batches": [
+   1,
+   100,
+   10000,
+   100000,
+   1000000
+  ]
+ },
+ "machine": {
+  "id": "ccr-intel-6-207-4cpu",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "vendor": "intel",
+  "cpu_family_model": "6/207",
+  "n_cpus": 4,
+  "isa": [
+   "avx2",
+   "avx512f"
+  ],
+  "governor": null,
+  "environment": "claude-code-cloud"
+ },
+ "software": {
+  "date": "2026-11-28T23:39:25+00:00",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "commit": "3d1dbd8ea8fa8872f5ada1ae39ff49d89de4744c",
+  "uv_lock_sha256": "362a152f5152eaaa3c263fa26a3a6ae68ce173296a07ab7d62fa615ff107b4b4"
+ },
+ "scenario": {
+  "name": "model:tabarena/QSAR-TID-11/c1",
+  "model": "models/tabarena/QSAR-TID-11/c1/model.txt",
+  "model_sha256": "24830d367a642168465a7a73f6a178695bf1d756c415da1f34a7713b6edab69d",
+  "n_rows_pool": 100000,
+  "n_trees": 889,
+  "n_features": 1024,
+  "skipped_batches": [
+   1000000
+  ],
+  "input": "real",
+  "data": {
+   "kind": "openml",
+   "data_id": 46953,
+   "target": "MEDIAN_PXC50"
+  },
+  "source": "tabarena-retrained",
+  "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+  "license": "model: ours; data: see the OpenML dataset page"
+ },
+ "engines": {
+  "lightgbm": {
+   "version": "4.7.0",
+   "has_compile": false
+  },
+  "tl2cgen": {
+   "version": "1.0.0",
+   "has_compile": true
+  },
+  "lleaves": {
+   "version": "1.4.1@5e977601ae",
+   "has_compile": true
+  },
+  "onnxruntime": {
+   "version": "1.32.0",
+   "has_compile": true
+  },
+  "fastleaves": {
+   "version": "0.6.0",
+   "has_compile": false
+  }
+ },
+ "setup": [
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.7836022430001321,
+   "load": 0.015340874000230542,
+   "first_predict": 0.00041848199998639757,
+   "second_predict": 0.00018677400021260837
+  },
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.7865049749998434,
+   "load": 0.015188326000043162,
+   "first_predict": 0.0003989820002061606,
+   "second_predict": 0.00021147799998288974
+  },
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.7732935049998559,
+   "load": 0.01507396399983918,
+   "first_predict": 0.00040714200031288783,
+   "second_predict": 0.00016715699985070387
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "cold",
+   "import": 0.09457853499998237,
+   "compile": 3.969191893000243,
+   "load": 0.00027525899986358127,
+   "first_predict": 0.000611755000136327,
+   "second_predict": 0.00025217500024155015
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "warm",
+   "import": 0.13411532300006002,
+   "load": 0.0002015410000240081,
+   "first_predict": 0.00075118199993085,
+   "second_predict": 0.00023019300033411128
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "warm",
+   "import": 0.09163373299998057,
+   "load": 0.0001926210002238804,
+   "first_predict": 0.0008799960000942519,
+   "second_predict": 0.00022932599995328928
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "warm",
+   "import": 0.09278717600000164,
+   "load": 0.00019387100019230274,
+   "first_predict": 0.0008546209996893595,
+   "second_predict": 0.0002344029999221675
+  },
+  {
+   "engine": "lleaves",
+   "start": "cold",
+   "import": 0.20776409700010845,
+   "compile": 184.1493770740003,
+   "load": 0.017979421999825718,
+   "first_predict": 0.0008591269997850759,
+   "second_predict": 0.00040095499980452587
+  },
+  {
+   "engine": "lleaves",
+   "start": "warm",
+   "import": 0.20930663699982688,
+   "load": 0.020810239000184083,
+   "first_predict": 0.0004863559997829725,
+   "second_predict": 0.00040295500002685003
+  },
+  {
+   "engine": "lleaves",
+   "start": "warm",
+   "import": 0.20178172800024186,
+   "load": 0.02060170400000061,
+   "first_predict": 0.0005299280001054285,
+   "second_predict": 0.000424546999965969
+  },
+  {
+   "engine": "lleaves",
+   "start": "warm",
+   "import": 0.20250667299978886,
+   "load": 0.02021708900019803,
+   "first_predict": 0.0005561699999816483,
+   "second_predict": 0.0003964930001529865
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "cold",
+   "import": 0.027852742000050057,
+   "compile": 1.5509962659998564,
+   "load": 0.028243049000138853,
+   "first_predict": 0.00027962700005446095,
+   "second_predict": 0.00010287099985362147
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "warm",
+   "import": 0.02551026599985562,
+   "load": 0.04398945299999468,
+   "first_predict": 0.00028968300011911197,
+   "second_predict": 4.9096000111603644e-05
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "warm",
+   "import": 0.03277732000015021,
+   "load": 0.060602317999837396,
+   "first_predict": 0.00033683099991321797,
+   "second_predict": 8.12739999673795e-05
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "warm",
+   "import": 0.023871338999924774,
+   "load": 0.08767248999993171,
+   "first_predict": 0.0003685259998746915,
+   "second_predict": 7.479800024157157e-05
+  }
+ ],
+ "correctness": [
+  {
+   "engine": "lightgbm",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "max_rel_err": 0.0
+  },
+  {
+   "engine": "tl2cgen",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "max_rel_err": 0.0
+  },
+  {
+   "engine": "lleaves",
+   "exact": false,
+   "max_abs_err": 4.263256414560601e-14,
+   "max_rel_err": 5.63704701414515e-15
+  },
+  {
+   "engine": "onnxruntime",
+   "exact": false,
+   "max_abs_err": 6.825137042199003e-07,
+   "max_rel_err": 9.713283294746403e-08
+  }
+ ],
+ "timings": [
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 1,
+   "calls": 5086,
+   "median_s": 9.05005001641257e-05,
+   "min_s": 6.819500003985013e-05,
+   "p99_s": 0.00020667394992415208
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 1,
+   "calls": 2454,
+   "median_s": 0.00019436050001786498,
+   "min_s": 0.00013079599966658861,
+   "p99_s": 0.0003932784801509107
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 1,
+   "calls": 18035,
+   "median_s": 2.498300000297604e-05,
+   "min_s": 1.5822000023035798e-05,
+   "p99_s": 7.011176007836183e-05
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 1,
+   "calls": 8462,
+   "median_s": 5.361400008041528e-05,
+   "min_s": 3.7370999962149654e-05,
+   "p99_s": 0.00019900292005331632
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 100,
+   "calls": 96,
+   "median_s": 0.00525474849996499,
+   "min_s": 0.004508630999680463,
+   "p99_s": 0.007365818650191612
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 100,
+   "calls": 42,
+   "median_s": 0.012530016500022612,
+   "min_s": 0.010741331000190257,
+   "p99_s": 0.015107249470006533
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 100,
+   "calls": 379,
+   "median_s": 0.0013491469999280525,
+   "min_s": 0.0011573490000955644,
+   "p99_s": 0.0016269862801254924
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 100,
+   "calls": 185,
+   "median_s": 0.0027618079998319445,
+   "min_s": 0.0023651479996260605,
+   "p99_s": 0.0031672313600756737
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.48273850599980506,
+   "min_s": 0.48235658100020373,
+   "p99_s": 0.49330768644012096
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 1.2492324310001095,
+   "min_s": 1.2470897719999812,
+   "p99_s": 1.368469896339866
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 6,
+   "median_s": 0.13734097649967225,
+   "min_s": 0.12549033499999496,
+   "p99_s": 0.1450612329002297
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.25217044200007876,
+   "min_s": 0.24967811799979245,
+   "p99_s": 0.25338593404016135
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 4.972117104000063,
+   "min_s": 4.874892346000252,
+   "p99_s": 5.09785599321991
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 12.664177516000109,
+   "min_s": 12.521401939000043,
+   "p99_s": 13.020598342580334
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 2.2519645439997475,
+   "min_s": 2.205121593000058,
+   "p99_s": 2.3294525207198786
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 2.725395149000178,
+   "min_s": 2.665482102000169,
+   "p99_s": 2.764200322679826
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 1,
+   "calls": 5039,
+   "median_s": 9.290000025430345e-05,
+   "min_s": 7.057899983919924e-05,
+   "p99_s": 0.00016543502000786217
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 1,
+   "calls": 2549,
+   "median_s": 0.00018927600012830226,
+   "min_s": 0.00013275599985718145,
+   "p99_s": 0.0002897732001474651
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 1,
+   "calls": 3303,
+   "median_s": 0.0001364160002594872,
+   "min_s": 0.00010540799985392368,
+   "p99_s": 0.00032848017975084076
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 1,
+   "calls": 20000,
+   "median_s": 2.1500000002561137e-05,
+   "min_s": 1.6711999705876224e-05,
+   "p99_s": 4.111899988856749e-05
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 100,
+   "calls": 355,
+   "median_s": 0.001351048999822524,
+   "min_s": 0.0010985980002260476,
+   "p99_s": 0.002150595580042134
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 100,
+   "calls": 147,
+   "median_s": 0.0034349440002188203,
+   "min_s": 0.002842502000021341,
+   "p99_s": 0.004170678780310481
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 100,
+   "calls": 468,
+   "median_s": 0.0010299894997842785,
+   "min_s": 0.0008473590000903641,
+   "p99_s": 0.0021601739302332112
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 100,
+   "calls": 518,
+   "median_s": 0.0009390909999638097,
+   "min_s": 0.0007757700000183831,
+   "p99_s": 0.002128865810072959
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 6,
+   "median_s": 0.11815124999998261,
+   "min_s": 0.11487633599972469,
+   "p99_s": 0.13065836945013415
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.3646960479995869,
+   "min_s": 0.35950485600005777,
+   "p99_s": 0.4776076153000304
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 15,
+   "median_s": 0.037049421000119764,
+   "min_s": 0.03539888900013466,
+   "p99_s": 0.03892328875991552
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 6,
+   "median_s": 0.09279616050025652,
+   "min_s": 0.08903989999998885,
+   "p99_s": 0.09656451169987576
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 1.2668625350002003,
+   "min_s": 1.2419497509999928,
+   "p99_s": 1.2720826686599411
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 3.68906264799989,
+   "min_s": 3.6886974829999417,
+   "p99_s": 3.7067509276996136
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 0.6136706530000993,
+   "min_s": 0.5604705210002976,
+   "p99_s": 0.6394137702600255
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 0.9413135029999466,
+   "min_s": 0.929489015999934,
+   "p99_s": 0.960057359320117
+  }
+ ],
+ "failures": [
+  {
+   "engine": "fastleaves",
+   "stage": "setup",
+   "error": "RuntimeError: fastleaves.UnsupportedError: not supported: 970 features used in splits, at most 256"
+  }
+ ]
+}

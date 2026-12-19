@@ -1,0 +1,26 @@
+# Priority subset of campaigns/tabarena.toml: 14 of the 204 models, chosen to cover what drives inference speed,
+# and the engines most people would pick. Same threads, batches and repeats as tabarena.toml, so the numbers compare.
+scenarios = [
+    # all c1 (AutoGluon's default: learning_rate 0.05, up to 31 leaves), the config most deployed models resemble
+    "model:tabarena/heloc/c1",                             # binary, numeric, small (72 trees, 23 features)
+    "model:tabarena/bank-marketing/c1",                    # binary, 8 categorical features
+    "model:tabarena/Amazon_employee_access/c1",            # binary, high-cardinality categoricals (large bitsets)
+    "model:tabarena/customer_satisfaction_in_airline/c1",  # binary, categorical, 2,272 trees
+    "model:tabarena/Bioresponse/c1",                       # binary, wide: 1,776 features
+    "model:tabarena/diamonds/c1",                          # regression, mid-size (648 trees), categorical
+    "model:tabarena/QSAR-TID-11/c1",                       # regression, wide: 1,024 numeric features
+    "model:tabarena/SDSS17/c1",                            # multiclass, 3 classes
+    "model:tabarena/MIC/c1",                               # multiclass, 8 classes, 94 categorical features
+    # one dataset (numeric, so every engine runs) across all four tree shapes
+    "model:tabarena/houses/c1",                            # 1,519 trees x 31 leaves
+    "model:tabarena/houses/r77",                           #   947 trees x 110 leaves (deep)
+    "model:tabarena/houses/r147",                          # 10,000 trees x 19 leaves
+    "model:tabarena/houses/r184",                          # 10,000 trees x 2 leaves (stumps)
+    "model:tabarena/physiochemical_protein/c1",            # regression, 10,000 trees, 28 MB: the compile stress test, last
+]
+engines   = ["lightgbm", "tl2cgen", "lleaves", "onnxruntime", "fastleaves"]
+threads   = [1, "all"]
+batches   = [1, 100, 10_000, 100_000, 1_000_000]
+budget_s  = 0.5
+skip_cells = [[1, 1_000_000]]
+cold_repeats = 1

@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363689 (binary), LightGBM config r77; one bag member (7/8 train, 1/8 early stopping), best round 640, validation auc 0.98359",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.0568191324437,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.7838628648169,
+   "bagging_freq": 1,
+   "cat_l2": 0.0256579912141,
+   "cat_smooth": 0.2130259421731,
+   "extra_trees": false,
+   "feature_fraction": 0.9083120032361,
+   "lambda_l1": 0.9313039626532,
+   "lambda_l2": 1.991268691686,
+   "max_cat_to_onehot": 25,
+   "min_data_in_leaf": 1,
+   "min_data_per_group": 20,
+   "num_leaves": 110,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46969,
+  "target": "Malware"
+ },
+ "objective": "binary",
+ "n_features": 86,
+ "n_classes": 1,
+ "n_trees": 640,
+ "max_leaves": 99,
+ "n_categorical_features": 86,
+ "linear_tree": false,
+ "size_bytes": 2257376,
+ "model_sha256": "5ba0b61cb0b4b4c8a763b54c599bbc3c187122c171c9dd4404c9c399f7a160f5",
+ "rows": {
+  "n": 10000,
+  "distinct": 5575,
+  "content_sha256": "0c6d124efea3ac940965d6f49b38bd8b17188e6b3d3727b11c97bdfef078ac60"
+ }
+}

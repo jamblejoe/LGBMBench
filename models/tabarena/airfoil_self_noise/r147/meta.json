@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363612 (regression), LightGBM config r147; one bag member (7/8 train, 1/8 early stopping), best round 0, validation rmse 1.4014",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "regression",
+   "metric": "rmse",
+   "learning_rate": 0.005162740474,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "num_threads": 0,
+   "bagging_fraction": 0.9538030692119,
+   "bagging_freq": 1,
+   "cat_l2": 0.8300145361548,
+   "cat_smooth": 0.0015804102768,
+   "extra_trees": false,
+   "feature_fraction": 0.6824956466352,
+   "lambda_l1": 0.5076791910276,
+   "lambda_l2": 1.1288942287622,
+   "max_cat_to_onehot": 35,
+   "min_data_in_leaf": 4,
+   "min_data_per_group": 30,
+   "num_leaves": 19
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46904,
+  "target": "scaled-sound-pressure"
+ },
+ "objective": "regression",
+ "n_features": 5,
+ "n_classes": 1,
+ "n_trees": 10000,
+ "max_leaves": 19,
+ "n_categorical_features": 1,
+ "linear_tree": false,
+ "size_bytes": 18501144,
+ "model_sha256": "2230be768f6379bd08be7346511e35dfc8d5b14ccd035fa46ff18d0962aca348",
+ "rows": {
+  "n": 10000,
+  "distinct": 1501,
+  "content_sha256": "da970ab32351212e1552f42f4d177b592b2ea2a496c04e134733da060ec3c1bb"
+ }
+}

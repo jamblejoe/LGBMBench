@@ -1,0 +1,29 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/airline/model.txt",
+ "notes": "Airline delay (MOA airlines); Airline, AirportFrom, AirportTo, DayOfWeek are categorical",
+ "data": {
+  "kind": "openml",
+  "data_id": 1169,
+  "target": "Delay",
+  "drop": [
+   "Flight"
+  ],
+  "categorical": "factorize"
+ },
+ "objective": "binary",
+ "n_features": 6,
+ "n_classes": 1,
+ "n_trees": 100,
+ "max_leaves": 31,
+ "n_categorical_features": 4,
+ "linear_tree": false,
+ "size_bytes": 463181,
+ "model_sha256": "5dbd96ce37c2fe61fc993e4f0148c7a0a916860370a91f4d4d2ff3a8febed5b2",
+ "rows": {
+  "n": 10000,
+  "distinct": 9910,
+  "content_sha256": "9cef4022485d9ef121c134ae1737806d29a6215474a58e93a45a0f4f0908e200"
+ }
+}

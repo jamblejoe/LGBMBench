@@ -1,0 +1,40 @@
+{
+ "source": "synthetic",
+ "license": "ours",
+ "notes": "synth:trees=50,leaves=15,features=10,nan=0.0,cat=0,obj=regression",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "regression",
+   "num_leaves": 15,
+   "learning_rate": 0.05,
+   "min_data_in_leaf": 5,
+   "max_bin": 255,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "force_row_wise": true
+  },
+  "num_boost_round": 50
+ },
+ "data": {
+  "kind": "synth",
+  "features": 10,
+  "nan": 0.0,
+  "cat": 0
+ },
+ "objective": "regression",
+ "n_features": 10,
+ "n_classes": 1,
+ "n_trees": 50,
+ "max_leaves": 15,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 80859,
+ "model_sha256": "d294a50bc55b1f7677eba615a1ab651dfc9d5226e51a44a2af869a1e13f310d0",
+ "rows": {
+  "n": 10000,
+  "distinct": 10000,
+  "content_sha256": "35da938d72c9dc826cddf88590101ff5c10a359b79e2bce194fe9b812428c3dc"
+ }
+}

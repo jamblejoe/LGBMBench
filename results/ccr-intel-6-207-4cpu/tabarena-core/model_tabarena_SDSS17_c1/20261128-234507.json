@@ -1,0 +1,599 @@
+{
+ "schema": 3,
+ "campaign": {
+  "budget_s": 0.5,
+  "min_calls": 3,
+  "max_calls": 20000,
+  "setup_repeats": 3,
+  "cold_repeats": 1,
+  "reuse_builds": false,
+  "max_batch_mb": 2000,
+  "skip_cells": [
+   [
+    1,
+    1000000
+   ]
+  ],
+  "setup_timeout_s": 3600,
+  "name": "tabarena-core",
+  "scenarios": [
+   "model:tabarena/heloc/c1",
+   "model:tabarena/bank-marketing/c1",
+   "model:tabarena/Amazon_employee_access/c1",
+   "model:tabarena/customer_satisfaction_in_airline/c1",
+   "model:tabarena/Bioresponse/c1",
+   "model:tabarena/diamonds/c1",
+   "model:tabarena/QSAR-TID-11/c1",
+   "model:tabarena/SDSS17/c1",
+   "model:tabarena/MIC/c1",
+   "model:tabarena/houses/c1",
+   "model:tabarena/houses/r77",
+   "model:tabarena/houses/r147",
+   "model:tabarena/houses/r184",
+   "model:tabarena/physiochemical_protein/c1"
+  ],
+  "engines": [
+   "lightgbm",
+   "tl2cgen",
+   "lleaves",
+   "onnxruntime",
+   "fastleaves"
+  ],
+  "threads": [
+   1,
+   4
+  ],
+  "batches": [
+   1,
+   100,
+   10000,
+   100000,
+   1000000
+  ]
+ },
+ "machine": {
+  "id": "ccr-intel-6-207-4cpu",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "vendor": "intel",
+  "cpu_family_model": "6/207",
+  "n_cpus": 4,
+  "isa": [
+   "avx2",
+   "avx512f"
+  ],
+  "governor": null,
+  "environment": "claude-code-cloud"
+ },
+ "software": {
+  "date": "2026-11-28T23:45:07+00:00",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "commit": "3d1dbd8ea8fa8872f5ada1ae39ff49d89de4744c",
+  "uv_lock_sha256": "362a152f5152eaaa3c263fa26a3a6ae68ce173296a07ab7d62fa615ff107b4b4"
+ },
+ "scenario": {
+  "name": "model:tabarena/SDSS17/c1",
+  "model": "models/tabarena/SDSS17/c1/model.txt",
+  "model_sha256": "5cff9ea4bc14a307b9045838f1195cd833572ec7e933ec2f8a773ef6d5ce848c",
+  "n_rows_pool": 1000000,
+  "n_trees": 249,
+  "n_features": 11,
+  "skipped_batches": [],
+  "input": "real",
+  "data": {
+   "kind": "openml",
+   "data_id": 46955,
+   "target": "ObjectType"
+  },
+  "source": "tabarena-retrained",
+  "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+  "license": "model: ours; data: see the OpenML dataset page"
+ },
+ "engines": {
+  "lightgbm": {
+   "version": "4.7.0",
+   "has_compile": false
+  },
+  "tl2cgen": {
+   "version": "1.0.0",
+   "has_compile": true
+  },
+  "lleaves": {
+   "version": "1.4.1@5e977601ae",
+   "has_compile": true
+  },
+  "onnxruntime": {
+   "version": "1.32.0",
+   "has_compile": true
+  },
+  "fastleaves": {
+   "version": "0.6.0",
+   "has_compile": false
+  }
+ },
+ "setup": [
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.819847273999585,
+   "load": 0.014183009000134916,
+   "first_predict": 0.00027108800031783176,
+   "second_predict": 7.136800013540778e-05
+  },
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.7498411769997801,
+   "load": 0.012036151999836875,
+   "first_predict": 0.00031310200029111,
+   "second_predict": 7.949700011522509e-05
+  },
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.7258809369996015,
+   "load": 0.011695478000092407,
+   "first_predict": 0.00028180099980090745,
+   "second_predict": 7.442800006174366e-05
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "cold",
+   "import": 0.09340651899992736,
+   "compile": 12.293085911000162,
+   "load": 0.0003556640003807843,
+   "first_predict": 0.0005240149998826382,
+   "second_predict": 0.0001943490001394821
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "warm",
+   "import": 0.08536404999995284,
+   "load": 0.0002645480003593548,
+   "first_predict": 0.005029749000186712,
+   "second_predict": 0.007100905999777751
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "warm",
+   "import": 0.09200278700018316,
+   "load": 0.00020723699981317623,
+   "first_predict": 0.0006290209998951468,
+   "second_predict": 0.00016434200006187893
+  },
+  {
+   "engine": "tl2cgen",
+   "start": "warm",
+   "import": 0.08831379499997638,
+   "load": 0.0002548649999880581,
+   "first_predict": 0.0006069450000723009,
+   "second_predict": 0.00016455700006190455
+  },
+  {
+   "engine": "lleaves",
+   "start": "cold",
+   "import": 0.22698163699988072,
+   "compile": 25.541662407999866,
+   "load": 0.015209355000024516,
+   "first_predict": 0.0011365969999133085,
+   "second_predict": 0.0008407360001001507
+  },
+  {
+   "engine": "lleaves",
+   "start": "warm",
+   "import": 0.1906172419999166,
+   "load": 0.020306067000092298,
+   "first_predict": 0.0009394270000484539,
+   "second_predict": 0.000878425999871979
+  },
+  {
+   "engine": "lleaves",
+   "start": "warm",
+   "import": 0.2244853840002179,
+   "load": 0.019230541000069934,
+   "first_predict": 0.0009072759999071422,
+   "second_predict": 0.0008631149999018817
+  },
+  {
+   "engine": "lleaves",
+   "start": "warm",
+   "import": 0.20629012399967905,
+   "load": 0.018718687999808026,
+   "first_predict": 0.0010257280000587343,
+   "second_predict": 0.000921241000014561
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "cold",
+   "import": 0.026250694000282238,
+   "compile": 1.9296127000002343,
+   "load": 0.04297846800000116,
+   "first_predict": 0.0003207540003131726,
+   "second_predict": 0.00010650900003383867
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "warm",
+   "import": 0.023246195999945485,
+   "load": 0.07820579400004135,
+   "first_predict": 0.00045582900020235684,
+   "second_predict": 9.37620002332551e-05
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "warm",
+   "import": 0.023269120999884763,
+   "load": 0.08367648900002678,
+   "first_predict": 0.0005377540001063608,
+   "second_predict": 0.0001347679999526008
+  },
+  {
+   "engine": "onnxruntime",
+   "start": "warm",
+   "import": 0.026917667999896366,
+   "load": 0.09551054100029432,
+   "first_predict": 0.00047512300034213695,
+   "second_predict": 0.00010164700006498606
+  }
+ ],
+ "correctness": [
+  {
+   "engine": "lightgbm",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "max_rel_err": 0.0
+  },
+  {
+   "engine": "tl2cgen",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "max_rel_err": 0.0
+  },
+  {
+   "engine": "lleaves",
+   "exact": false,
+   "max_abs_err": 1.4432899320127035e-15,
+   "max_rel_err": 5.614389165989727e-15
+  },
+  {
+   "engine": "onnxruntime",
+   "exact": false,
+   "max_abs_err": 1.5885772208790172e-07,
+   "max_rel_err": 1.1567428370634986e-06
+  }
+ ],
+ "timings": [
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 1,
+   "calls": 12338,
+   "median_s": 3.599749993554724e-05,
+   "min_s": 2.0250000034138793e-05,
+   "p99_s": 9.167403998162618e-05
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 1,
+   "calls": 5308,
+   "median_s": 9.247749994756305e-05,
+   "min_s": 2.039499986494775e-05,
+   "p99_s": 0.0002019894702561949
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 1,
+   "calls": 16608,
+   "median_s": 2.968399985547876e-05,
+   "min_s": 6.321000000752974e-06,
+   "p99_s": 7.511000967042493e-05
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 1,
+   "calls": 6429,
+   "median_s": 8.213999990402954e-05,
+   "min_s": 1.4074000318942126e-05,
+   "p99_s": 0.00017868783990707043
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 100,
+   "calls": 514,
+   "median_s": 0.0009671134998825437,
+   "min_s": 0.0007595360002596863,
+   "p99_s": 0.0014999583302187603
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 100,
+   "calls": 102,
+   "median_s": 0.0049405224999645725,
+   "min_s": 0.004001648999746976,
+   "p99_s": 0.0062959837499374765
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 100,
+   "calls": 413,
+   "median_s": 0.001205818000016734,
+   "min_s": 0.0008765170000515354,
+   "p99_s": 0.0016337196001222764
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 100,
+   "calls": 77,
+   "median_s": 0.006543510000028618,
+   "min_s": 0.005392345000018395,
+   "p99_s": 0.008371053960054267
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 6,
+   "median_s": 0.09086472000035428,
+   "min_s": 0.08208811199983757,
+   "p99_s": 0.09197468765005397
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.49383621399965705,
+   "min_s": 0.468843083000138,
+   "p99_s": 0.5235909348000405
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 6,
+   "median_s": 0.10198344599984921,
+   "min_s": 0.09517811000023357,
+   "p99_s": 0.10731870379979683
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.6411864350002361,
+   "min_s": 0.6318645849996756,
+   "p99_s": 0.6424627184000564
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 0.888951894999991,
+   "min_s": 0.8632647889999134,
+   "p99_s": 0.9007302994002748
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 4.956192533999911,
+   "min_s": 4.91288835899968,
+   "p99_s": 5.133956201059736
+  },
+  {
+   "engine": "lleaves",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 1.0322086169999238,
+   "min_s": 0.9809452730000885,
+   "p99_s": 1.0381881487398277
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 6.265979204999894,
+   "min_s": 6.259168735999992,
+   "p99_s": 6.47103931381981
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 1,
+   "calls": 14263,
+   "median_s": 3.219900008843979e-05,
+   "min_s": 2.0110000150452834e-05,
+   "p99_s": 7.269266017829051e-05
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 1,
+   "calls": 5095,
+   "median_s": 9.608199979993515e-05,
+   "min_s": 2.2685999738314422e-05,
+   "p99_s": 0.00021867644013582373
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 1,
+   "calls": 974,
+   "median_s": 0.0005001530000754428,
+   "min_s": 0.00018691200011744513,
+   "p99_s": 0.0022458366097089268
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 1,
+   "calls": 10592,
+   "median_s": 5.042149973633059e-05,
+   "min_s": 1.070200005415245e-05,
+   "p99_s": 9.16701601136083e-05
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 100,
+   "calls": 1392,
+   "median_s": 0.00029303149995030253,
+   "min_s": 0.00022086500030127354,
+   "p99_s": 0.0027589825699351174
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 100,
+   "calls": 285,
+   "median_s": 0.0016426659999524418,
+   "min_s": 0.0011770680002882727,
+   "p99_s": 0.002872331199941985
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 100,
+   "calls": 327,
+   "median_s": 0.0015123650000532507,
+   "min_s": 0.0011492999997244624,
+   "p99_s": 0.002012398959741404
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 100,
+   "calls": 148,
+   "median_s": 0.003358401000014055,
+   "min_s": 0.002671263000138424,
+   "p99_s": 0.005094741249859
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 21,
+   "median_s": 0.023937536000175896,
+   "min_s": 0.020508062999851973,
+   "p99_s": 0.03690479840006446
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 5,
+   "median_s": 0.1351018479999766,
+   "min_s": 0.12456273999987388,
+   "p99_s": 0.18240834524011007
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 18,
+   "median_s": 0.029003384499901586,
+   "min_s": 0.02509515600013401,
+   "p99_s": 0.03538652824964174
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.3376255749999473,
+   "min_s": 0.3348559670002942,
+   "p99_s": 0.3441663076601253
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 0.2315056630000072,
+   "min_s": 0.2257321199999751,
+   "p99_s": 0.23158516158022394
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 1.3769741209998756,
+   "min_s": 1.349234260999765,
+   "p99_s": 1.4535026297001514
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 0.2599857410000368,
+   "min_s": 0.25776423199977216,
+   "p99_s": 0.29815961436006544
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 3.2889733439997144,
+   "min_s": 3.2755516819997865,
+   "p99_s": 3.521481175220206
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 1000000,
+   "calls": 3,
+   "median_s": 2.272680550000132,
+   "min_s": 2.213073448999694,
+   "p99_s": 2.487345988680063
+  },
+  {
+   "engine": "tl2cgen",
+   "threads": 4,
+   "batch": 1000000,
+   "calls": 3,
+   "median_s": 12.84484681899994,
+   "min_s": 12.822248215999934,
+   "p99_s": 13.003333755720123
+  },
+  {
+   "engine": "lleaves",
+   "threads": 4,
+   "batch": 1000000,
+   "calls": 3,
+   "median_s": 2.622960764999789,
+   "min_s": 2.565567029000249,
+   "p99_s": 2.8315269953197912
+  },
+  {
+   "engine": "onnxruntime",
+   "threads": 4,
+   "batch": 1000000,
+   "calls": 3,
+   "median_s": 32.249273969000114,
+   "min_s": 32.14001058399981,
+   "p99_s": 32.94900307908042
+  }
+ ],
+ "failures": [
+  {
+   "engine": "fastleaves",
+   "stage": "setup",
+   "error": "RuntimeError: fastleaves.UnsupportedError: not supported: multiclass models"
+  }
+ ]
+}

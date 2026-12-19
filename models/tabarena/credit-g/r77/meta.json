@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363626 (binary), LightGBM config r77; one bag member (7/8 train, 1/8 early stopping), best round 20, validation auc 0.77661",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.0568191324437,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.7838628648169,
+   "bagging_freq": 1,
+   "cat_l2": 0.0256579912141,
+   "cat_smooth": 0.2130259421731,
+   "extra_trees": false,
+   "feature_fraction": 0.9083120032361,
+   "lambda_l1": 0.9313039626532,
+   "lambda_l2": 1.991268691686,
+   "max_cat_to_onehot": 25,
+   "min_data_in_leaf": 1,
+   "min_data_per_group": 20,
+   "num_leaves": 110,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46918,
+  "target": "good_or_bad_customer"
+ },
+ "objective": "binary",
+ "n_features": 20,
+ "n_classes": 1,
+ "n_trees": 20,
+ "max_leaves": 93,
+ "n_categorical_features": 13,
+ "linear_tree": false,
+ "size_bytes": 140897,
+ "model_sha256": "f09d7db1921ef30f14ae5663a4469089b07ea3f5c50ab4618c203f797a2eb282",
+ "rows": {
+  "n": 10000,
+  "distinct": 1000,
+  "content_sha256": "1135ace4b07514a410f1a79872f921c71666d5d54b40c95f7a366666eab5a9df"
+ }
+}

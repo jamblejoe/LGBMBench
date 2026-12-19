@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+raw/
+build/
+# fetched on first use: model.txt from Hugging Face, rows.npz rebuilt from the source data (catalog.py)
+models/**/model.txt
+models/**/rows.npz
+models/**/*.part
+models/.cache/

@@ -1,0 +1,27 @@
+{
+ "source": "lightgbm-examples",
+ "license": "MIT",
+ "origin": "https://github.com/microsoft/LightGBM/tree/b892602e2ca4cd79dfe5439c7c35fa1b4ab61567/examples/binary_classification/train_linear.conf",
+ "trained_with": "lightgbm 4.7.0, params from train_linear.conf + seed=0, deterministic=true",
+ "data": {
+  "kind": "lightgbm_example",
+  "commit": "b892602e2ca4cd79dfe5439c7c35fa1b4ab61567",
+  "file": "examples/binary_classification/binary.test",
+  "format": "tsv",
+  "sha256": "d99ebec91acd99638f00c727c251c947a1d17ddfcbea27bfef6b0dc5e5fb1db3"
+ },
+ "objective": "binary",
+ "n_features": 28,
+ "n_classes": 1,
+ "n_trees": 100,
+ "max_leaves": 63,
+ "n_categorical_features": 0,
+ "linear_tree": true,
+ "size_bytes": 1840022,
+ "model_sha256": "97353cbdb7138e3ac0c552cbb57fdfc5ac27f6b470d5210f2c1bac6d11017d98",
+ "rows": {
+  "n": 10000,
+  "distinct": 500,
+  "content_sha256": "b8502023f0e12e6c83540de7a45e3d529a4c0c4844c38edac583bae0125b9793"
+ }
+}

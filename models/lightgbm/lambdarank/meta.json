@@ -1,0 +1,27 @@
+{
+ "source": "lightgbm-examples",
+ "license": "MIT",
+ "origin": "https://github.com/microsoft/LightGBM/tree/b892602e2ca4cd79dfe5439c7c35fa1b4ab61567/examples/lambdarank/train.conf",
+ "trained_with": "lightgbm 4.7.0, params from train.conf + seed=0, deterministic=true",
+ "data": {
+  "kind": "lightgbm_example",
+  "commit": "b892602e2ca4cd79dfe5439c7c35fa1b4ab61567",
+  "file": "examples/lambdarank/rank.test",
+  "format": "svmlight",
+  "sha256": "3b1219ce117a0a36d2f76c02de7e7831c1d79af0d40f5195c03178bbe26c824b"
+ },
+ "objective": "lambdarank",
+ "n_features": 301,
+ "n_classes": 1,
+ "n_trees": 100,
+ "max_leaves": 31,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 223370,
+ "model_sha256": "6ea019a910f6c03f5ac42e58fe746bb6ae181dae9291d8420ef78c90893ecdf5",
+ "rows": {
+  "n": 10000,
+  "distinct": 768,
+  "content_sha256": "502c363f93c5d6642e216bff4c4b55110e37fe71c1e351800bb5857558f5cea2"
+ }
+}

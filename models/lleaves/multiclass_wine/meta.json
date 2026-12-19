@@ -1,0 +1,41 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/multiclass/model.txt",
+ "notes": "UCI wine, 3 classes, standardized features",
+ "data": {
+  "kind": "openml",
+  "data_id": 187,
+  "target": "class",
+  "columns": [
+   "Alcohol",
+   "Malic_acid",
+   "Ash",
+   "Alcalinity_of_ash",
+   "Magnesium",
+   "Total_phenols",
+   "Flavanoids",
+   "Nonflavanoid_phenols",
+   "Proanthocyanins",
+   "Color_intensity",
+   "Hue",
+   "OD280%2FOD315_of_diluted_wines",
+   "Proline"
+  ],
+  "standardize": true
+ },
+ "objective": "multiclass",
+ "n_features": 13,
+ "n_classes": 3,
+ "n_trees": 120,
+ "max_leaves": 6,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 83077,
+ "model_sha256": "254487ef030fe25327f070f22c601364cfb49337d6716aeb9b0d3f5011b78d7c",
+ "rows": {
+  "n": 10000,
+  "distinct": 178,
+  "content_sha256": "b906c9f9504832db93bd55a523a97a7686cb3a4fbdb742c1c559b782fb57f90b"
+ }
+}

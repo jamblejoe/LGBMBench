@@ -1,0 +1,7 @@
+# A quick check that the pipeline works: one small synthetic model, few calls. Not for publishing.
+scenarios = ["synth:trees=50,leaves=15,features=10"]
+engines   = ["lightgbm", "treelite_gtil", "fastleaves", "daal4py"]
+threads   = [1, 2]
+batches   = [1, 1000]
+budget_s  = 0.1
+setup_repeats = 1

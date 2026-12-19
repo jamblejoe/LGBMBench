@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363678 (regression), LightGBM config r147; one bag member (7/8 train, 1/8 early stopping), best round 0, validation rmse 0.2206",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "regression",
+   "metric": "rmse",
+   "learning_rate": 0.005162740474,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.9538030692119,
+   "bagging_freq": 1,
+   "cat_l2": 0.8300145361548,
+   "cat_smooth": 0.0015804102768,
+   "extra_trees": false,
+   "feature_fraction": 0.6824956466352,
+   "lambda_l1": 0.5076791910276,
+   "lambda_l2": 1.1288942287622,
+   "max_cat_to_onehot": 35,
+   "min_data_in_leaf": 4,
+   "min_data_per_group": 30,
+   "num_leaves": 19,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46934,
+  "target": "LnMedianHouseValue"
+ },
+ "objective": "regression",
+ "n_features": 8,
+ "n_classes": 1,
+ "n_trees": 10000,
+ "max_leaves": 19,
+ "n_categorical_features": 0,
+ "linear_tree": false,
+ "size_bytes": 18776531,
+ "model_sha256": "c9afa6288274d40a0e021ec48d76876c38eae5bd23c0f6fb537024dad6bd62dc",
+ "rows": {
+  "n": 10000,
+  "distinct": 7949,
+  "content_sha256": "4bf0efc0075013be1cb1a3c72d97df4dd4b43211fa618c4f38662039ce283ecf"
+ }
+}

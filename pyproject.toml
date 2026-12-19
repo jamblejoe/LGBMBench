@@ -1,0 +1,88 @@
+[project]
+name = "lgbmbench"
+version = "0.1.0"
+description = "CPU inference benchmark for LightGBM models"
+license = "MIT"
+authors = [{ name = "Goran Nakerst" }]
+requires-python = "==3.13.*"
+readme = "README.md"
+# Versions used for the published results (Linux x86-64). uv.lock pins every transitive dependency.
+# The harness itself needs only these; every engine except lightgbm (the reference) is an extra.
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.1",
+    "pyarrow==26.0.1",
+    "scikit-learn==1.9.1",
+    "lightgbm==4.7.0",
+    "huggingface-hub==2.5.0",
+]
+
+[project.optional-dependencies]
+# lleaves 1.3.0 on PyPI is incompatible with current llvmlite; git master needs llvmlite < 0.50
+lleaves = ["lleaves", "llvmlite==0.45.1"]
+tl2cgen = ["tl2cgen==1.0.0", "treelite==4.8.1"]
+treelite_gtil = ["treelite==4.8.1"]
+onnxruntime = ["onnx==1.23.2", "onnxmltools==1.16.0", "onnxconverter-common==1.16.0", "onnxruntime==1.32.0"]
+daal4py = ["scikit-learn-intelex==2026.3.0"]
+lignum = ["pylignum==0.4.3"]
+lgbmjit = ["lgbmjit==0.1.0"]
+fastleaves = ["fastleaves==0.6.0"]
+m2cgen = ["m2cgen==0.10.0"]
+timber = ["timber-compiler==0.6.0"]
+# torch comes from PyTorch's CPU-only index (PyPI's Linux wheel pulls ~4 GB of CUDA)
+hummingbird = ["hummingbird-ml==0.4.12", "torch==2.15.0"]
+# NVIDIA's FIL, run on CPU; Linux wheels only, ~2 GB with the CUDA runtime it imports
+nvforest = ["nvforest-cu13==26.10.0; sys_platform == 'linux'"]
+# every engine but the two large ones (hummingbird, nvforest)
+all = ["lgbmbench[lleaves,tl2cgen,treelite_gtil,onnxruntime,daal4py,lignum,lgbmjit,fastleaves,m2cgen,timber]"]
+figures = ["matplotlib==3.11.2"]
+
+[project.scripts]
+lgbmbench = "lgbmbench.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jamblejoe/LGBMBench"
+Models = "https://huggingface.co/datasets/jamblejoe/lgbmbench-models"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest==9.0.1",
+    "ruff==0.14.6",
+]
+# only for scripts/catalog/train_tabarena.py (TabArena's LightGBM search space)
+tabarena = ["configspace==1.2.0"]
+
+[tool.uv]
+# hummingbird-ml 0.4.12 (its latest release, 2024) caps onnx at 1.16.1; its torch backend does not use onnx
+override-dependencies = ["onnx==1.23.2"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true  # only for torch
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]  # macOS wheels on PyPI are CPU-only already
+lleaves = { git = "https://github.com/siboehm/lleaves", rev = "5e977601aec086833f578d03885ca7e6eb6b3499" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["results"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = [
+    "E401",  # several imports on one line, inside functions that import an engine lazily
+    "E731",  # small lambdas assigned to names
+    "E702",  # a few short statements on one line (matplotlib text placement)
+    "B023",  # lambdas that use a loop variable are called within the same iteration
+    "B905",  # zip() over lists of equal length by construction
+]

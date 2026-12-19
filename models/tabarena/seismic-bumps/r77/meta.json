@@ -1,0 +1,49 @@
+{
+ "source": "tabarena-retrained",
+ "license": "model: ours; data: see the OpenML dataset page",
+ "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+ "notes": "TabArena-v0.1 task 363700 (binary), LightGBM config r77; one bag member (7/8 train, 1/8 early stopping), best round 38, validation auc 0.7798",
+ "trained_with": {
+  "lightgbm": "4.7.0",
+  "params": {
+   "objective": "binary",
+   "metric": "auc",
+   "learning_rate": 0.0568191324437,
+   "verbose": -1,
+   "seed": 0,
+   "deterministic": true,
+   "bagging_fraction": 0.7838628648169,
+   "bagging_freq": 1,
+   "cat_l2": 0.0256579912141,
+   "cat_smooth": 0.2130259421731,
+   "extra_trees": false,
+   "feature_fraction": 0.9083120032361,
+   "lambda_l1": 0.9313039626532,
+   "lambda_l2": 1.991268691686,
+   "max_cat_to_onehot": 25,
+   "min_data_in_leaf": 1,
+   "min_data_per_group": 20,
+   "num_leaves": 110,
+   "num_threads": 0
+  }
+ },
+ "data": {
+  "kind": "openml",
+  "data_id": 46956,
+  "target": "HighEnergySeismicBump"
+ },
+ "objective": "binary",
+ "n_features": 15,
+ "n_classes": 1,
+ "n_trees": 38,
+ "max_leaves": 91,
+ "n_categorical_features": 4,
+ "linear_tree": false,
+ "size_bytes": 253685,
+ "model_sha256": "05c42e7d7e9fa7bb7180b854197e4331fdf72a5d4a7d4b6d004392e06c1c528d",
+ "rows": {
+  "n": 10000,
+  "distinct": 2531,
+  "content_sha256": "500b3715504ed1cb6b4595338ccbbc15ebf3101dddafe00143432de9862d46d1"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "source": "lleaves",
+ "license": "MIT",
+ "origin": "https://github.com/siboehm/lleaves/blob/5e977601aec086833f578d03885ca7e6eb6b3499/tests/models/pure_categorical/model.txt",
+ "notes": "toy: one tree, categorical only",
+ "data": null,
+ "objective": "regression",
+ "n_features": 3,
+ "n_classes": 1,
+ "n_trees": 1,
+ "max_leaves": 3,
+ "n_categorical_features": 3,
+ "linear_tree": false,
+ "size_bytes": 2978,
+ "model_sha256": "4d6b0ac0fdc123c88c8b8ba80597441a1b5bd391b0a17963efd9cd91bdc4440c"
+}

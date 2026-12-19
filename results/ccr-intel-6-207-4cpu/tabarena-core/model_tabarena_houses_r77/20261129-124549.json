@@ -1,0 +1,329 @@
+{
+ "schema": 3,
+ "campaign": {
+  "budget_s": 0.5,
+  "min_calls": 3,
+  "max_calls": 20000,
+  "setup_repeats": 3,
+  "cold_repeats": 1,
+  "reuse_builds": false,
+  "max_batch_mb": 2000,
+  "skip_cells": [
+   [
+    1,
+    1000000
+   ]
+  ],
+  "setup_timeout_s": 3600,
+  "name": "tabarena-core",
+  "scenarios": [
+   "model:tabarena/heloc/c1",
+   "model:tabarena/bank-marketing/c1",
+   "model:tabarena/Amazon_employee_access/c1",
+   "model:tabarena/customer_satisfaction_in_airline/c1",
+   "model:tabarena/Bioresponse/c1",
+   "model:tabarena/diamonds/c1",
+   "model:tabarena/QSAR-TID-11/c1",
+   "model:tabarena/SDSS17/c1",
+   "model:tabarena/MIC/c1",
+   "model:tabarena/houses/c1",
+   "model:tabarena/houses/r77",
+   "model:tabarena/houses/r147",
+   "model:tabarena/houses/r184",
+   "model:tabarena/physiochemical_protein/c1"
+  ],
+  "engines": [
+   "lightgbm",
+   "nvforest"
+  ],
+  "threads": [
+   1,
+   4
+  ],
+  "batches": [
+   1,
+   100,
+   10000,
+   100000,
+   1000000
+  ]
+ },
+ "machine": {
+  "id": "ccr-intel-6-207-4cpu",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "vendor": "intel",
+  "cpu_family_model": "6/207",
+  "n_cpus": 4,
+  "isa": [
+   "avx2",
+   "avx512f"
+  ],
+  "governor": null,
+  "environment": "claude-code-cloud"
+ },
+ "software": {
+  "date": "2026-11-29T12:45:49+00:00",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "commit": "e274f630f25e89cc1cba56681bd020d0b0df91d2",
+  "uv_lock_sha256": "362a152f5152eaaa3c263fa26a3a6ae68ce173296a07ab7d62fa615ff107b4b4"
+ },
+ "scenario": {
+  "name": "model:tabarena/houses/r77",
+  "model": "models/tabarena/houses/r77/model.txt",
+  "model_sha256": "be3e5ba15a8509b50c97d4068afcb8f4981e8198eb93240401832f08ebe01917",
+  "n_rows_pool": 1000000,
+  "n_trees": 947,
+  "n_features": 8,
+  "skipped_batches": [],
+  "input": "real",
+  "data": {
+   "kind": "openml",
+   "data_id": 46934,
+   "target": "LnMedianHouseValue"
+  },
+  "source": "tabarena-retrained",
+  "origin": "https://github.com/autogluon/tabarena/blob/976575ef23553e6888745c5fb1883977e777a932/packages/tabarena/src/tabarena/models/lightgbm/hpo.py",
+  "license": "model: ours; data: see the OpenML dataset page"
+ },
+ "engines": {
+  "lightgbm": {
+   "version": "4.7.0",
+   "has_compile": false
+  },
+  "nvforest": {
+   "version": "26.10.0",
+   "has_compile": false
+  }
+ },
+ "setup": [
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 0.9284443460001057,
+   "load": 0.047516514000108145,
+   "first_predict": 0.0007869400001254689,
+   "second_predict": 0.0004705160001776676
+  },
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 1.210215468999877,
+   "load": 0.03939584899990223,
+   "first_predict": 0.0007365970000137168,
+   "second_predict": 0.00046523499986506067
+  },
+  {
+   "engine": "lightgbm",
+   "start": "warm",
+   "import": 1.0488618010001574,
+   "load": 0.04003774499983592,
+   "first_predict": 0.0008137229999647388,
+   "second_predict": 0.000396177000084208
+  },
+  {
+   "engine": "nvforest",
+   "start": "warm",
+   "import": 0.2638750920000348,
+   "load": 0.2620517349998863,
+   "first_predict": 0.0004955240001436323,
+   "second_predict": 5.5056000064723776e-05
+  },
+  {
+   "engine": "nvforest",
+   "start": "warm",
+   "import": 0.3184051900000213,
+   "load": 0.35382467899989933,
+   "first_predict": 0.0005368679999264714,
+   "second_predict": 6.871599998703459e-05
+  },
+  {
+   "engine": "nvforest",
+   "start": "warm",
+   "import": 0.252516051999919,
+   "load": 0.27622602199994617,
+   "first_predict": 0.00048696800013203756,
+   "second_predict": 5.3873000069870614e-05
+  }
+ ],
+ "correctness": [
+  {
+   "engine": "lightgbm",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "max_rel_err": 0.0
+  },
+  {
+   "engine": "nvforest",
+   "exact": false,
+   "max_abs_err": 5.3290705182007514e-14,
+   "max_rel_err": 4.542855905341026e-15
+  }
+ ],
+ "timings": [
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 1,
+   "calls": 1799,
+   "median_s": 0.000268538999989687,
+   "min_s": 0.00018820199989022512,
+   "p99_s": 0.00043210560012539644
+  },
+  {
+   "engine": "nvforest",
+   "threads": 1,
+   "batch": 1,
+   "calls": 2689,
+   "median_s": 0.0001617099999293714,
+   "min_s": 9.989899990614504e-05,
+   "p99_s": 0.00033547879985235205
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 100,
+   "calls": 28,
+   "median_s": 0.018406346000006124,
+   "min_s": 0.017290042000013273,
+   "p99_s": 0.02009138454990989
+  },
+  {
+   "engine": "nvforest",
+   "threads": 1,
+   "batch": 100,
+   "calls": 51,
+   "median_s": 0.010254854999857344,
+   "min_s": 0.010006301999965217,
+   "p99_s": 0.01136616949997915
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 1.9757294510000065,
+   "min_s": 1.8889645470001142,
+   "p99_s": 2.1856865727802006
+  },
+  {
+   "engine": "nvforest",
+   "threads": 1,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.962255801000083,
+   "min_s": 0.9588853249999829,
+   "p99_s": 0.9920697118399812
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 18.5402216089999,
+   "min_s": 18.359472753999853,
+   "p99_s": 18.92741939927985
+  },
+  {
+   "engine": "nvforest",
+   "threads": 1,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 10.06786046100001,
+   "min_s": 9.91140980299997,
+   "p99_s": 10.09102613611998
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 1,
+   "calls": 1631,
+   "median_s": 0.0002999480000198673,
+   "min_s": 0.00018980499999088352,
+   "p99_s": 0.0005437539000013208
+  },
+  {
+   "engine": "nvforest",
+   "threads": 4,
+   "batch": 1,
+   "calls": 9528,
+   "median_s": 4.4844000058219535e-05,
+   "min_s": 2.8340999961073976e-05,
+   "p99_s": 0.00014488699993535183
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 100,
+   "calls": 96,
+   "median_s": 0.0053255464998756,
+   "min_s": 0.004565099000046757,
+   "p99_s": 0.006496133250163892
+  },
+  {
+   "engine": "nvforest",
+   "threads": 4,
+   "batch": 100,
+   "calls": 157,
+   "median_s": 0.0030659269998523087,
+   "min_s": 0.0028410810000423226,
+   "p99_s": 0.004163008599925888
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.4688148089999231,
+   "min_s": 0.4666387060001398,
+   "p99_s": 0.48618967294027243
+  },
+  {
+   "engine": "nvforest",
+   "threads": 4,
+   "batch": 10000,
+   "calls": 3,
+   "median_s": 0.2811488610000197,
+   "min_s": 0.26455120599985094,
+   "p99_s": 0.29112594896008887
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 4.73657338699968,
+   "min_s": 4.714441236999846,
+   "p99_s": 4.915187500019856
+  },
+  {
+   "engine": "nvforest",
+   "threads": 4,
+   "batch": 100000,
+   "calls": 3,
+   "median_s": 2.695730064000145,
+   "min_s": 2.6098288640000646,
+   "p99_s": 2.8292951812801674
+  },
+  {
+   "engine": "lightgbm",
+   "threads": 4,
+   "batch": 1000000,
+   "calls": 3,
+   "median_s": 47.04479582399972,
+   "min_s": 46.93739520899999,
+   "p99_s": 47.089059663340265
+  },
+  {
+   "engine": "nvforest",
+   "threads": 4,
+   "batch": 1000000,
+   "calls": 3,
+   "median_s": 26.955524276999768,
+   "min_s": 26.949386369999957,
+   "p99_s": 27.70724837488002
+  }
+ ],
+ "failures": []
+}
